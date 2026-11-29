@@ -55,11 +55,11 @@ with colA:
     st.subheader(f"Matriz A ({m}×{n})")
     dfA = pd.DataFrame([[str(v) for v in l] for l in A0], columns=[f"x{j+1}" for j in range(n)],
                        index=[f"L{i+1}" for i in range(m)])
-    A_edit = st.data_editor(dfA, key=f"A_{exemplo}_{m}_{n}", use_container_width=True)
+    A_edit = st.data_editor(dfA, key=f"A_{exemplo}_{m}_{n}", width="stretch")
 with colB:
     st.subheader(f"B ({m}×1)")
     dfB = pd.DataFrame({"b": [str(v) for v in B0]}, index=[f"L{i+1}" for i in range(m)])
-    B_edit = st.data_editor(dfB, key=f"B_{exemplo}_{m}", use_container_width=True)
+    B_edit = st.data_editor(dfB, key=f"B_{exemplo}_{m}", width="stretch")
 
 
 def tabela(M, pivo=None):
@@ -91,7 +91,7 @@ def sistema_latex(A, B):
 
 
 # ---------------- Resolver ----------------
-if st.button("▶ Resolver", type="primary", use_container_width=True):
+if st.button("▶ Resolver", type="primary", width="stretch"):
     try:
         from gauss_jordan import para_fracao
         A = [[para_fracao(v) for v in linha] for linha in A_edit.values.tolist()]
@@ -121,4 +121,4 @@ if st.button("▶ Resolver", type="primary", use_container_width=True):
         st.caption("O pivô usado em cada operação está destacado em azul.")
         for i, p in enumerate(res.passos):
             with st.expander(f"Passo {i}: {p.descricao}", expanded=(i == 0 or i == len(res.passos) - 1)):
-                st.dataframe(tabela(p.matriz, p.pivo), use_container_width=True)
+                st.dataframe(tabela(p.matriz, p.pivo), width="stretch")

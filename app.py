@@ -27,11 +27,11 @@ st.markdown('<p class="subtitle">Resolução de sistemas lineares A·x = B — G
             unsafe_allow_html=True)
 
 EXEMPLOS = {
-    "Personalizado": None,
-    "SPD (solução única)": ([[2, 1, -1], [-3, -1, 2], [-2, 1, 2]], [8, -11, -3]),
+    "SPD (solução única)": ([[3, -1, 4], [-1, 2, 3], [0, 3, -1]], [6, 4, 2]),
     "SPI (infinitas soluções)": ([[1, 2, -1], [2, 4, -2], [1, 1, 1]], [3, 6, 2]),
     "SI (sem solução)": ([[1, 1], [2, 2]], [3, 7]),
     "Retangular 2x4": ([[1, 2, 0, 3], [0, 0, 1, -1]], [5, 2]),
+    "Personalizado": None,
 }
 
 # ---------------- Barra lateral: dimensões ----------------

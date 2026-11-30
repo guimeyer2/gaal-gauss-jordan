@@ -12,8 +12,10 @@ Resolve sistemas lineares **A·x = B** pelo método de Gauss-Jordan.
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-streamlit run app.py             # abre a interface no navegador
+python desktop.py                # abre o programa numa janela própria
 ```
+
+Alternativa: `streamlit run app.py` abre a mesma interface no navegador.
 
 Também dá para rodar só no terminal: `python gauss_jordan.py` · Testes: `pytest`
 
@@ -23,6 +25,7 @@ Também dá para rodar só no terminal: `python gauss_jordan.py` · Testes: `pyt
 |---|---|
 | `gauss_jordan.py` | O algoritmo em si (sem interface). **É o arquivo para estudar.** |
 | `app.py` | Interface gráfica em Streamlit |
+| `desktop.py` | Abre a interface numa janela nativa (pywebview) |
 | `test_gauss_jordan.py` | Testes com um exemplo de cada tipo de sistema |
 
 ## Como o algoritmo funciona
